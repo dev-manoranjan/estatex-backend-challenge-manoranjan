@@ -1,0 +1,311 @@
+{
+  "info": {
+    "_postman_id": "99d363ae-8bcf-4a48-a9ee-1512ba27147c",
+    "name": "estatex-challenge-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12240133"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin@school-admin.com\",\n  \"password\": \"3OU4zn3q6Zh9\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "class",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Grade 10\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/classes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "classes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "sections",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"A\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/sections",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sections"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane.doe@school.com\",\n  \"gender\": \"Female\",\n  \"phone\": \"9876543210\",\n  \"dob\": \"2010-05-15\",\n  \"class\": \"Grade 10\",\n  \"section\": \"A\",\n  \"roll\": \"101\",\n  \"admissionDate\": \"2024-04-01\",\n  \"fatherName\": \"John Doe\",\n  \"fatherPhone\": \"9876543211\",\n  \"motherName\": \"Mary Doe\",\n  \"motherPhone\": \"9876543212\",\n  \"guardianName\": \"John Doe\",\n  \"guardianPhone\": \"9876543211\",\n  \"relationOfGuardian\": \"Father\",\n  \"currentAddress\": \"123 Main St, City\",\n  \"permanentAddress\": \"123 Main St, City\",\n  \"systemAccess\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "students",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "student detail",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane.smith@school.com\",\n  \"gender\": \"Female\",\n  \"phone\": \"9876543210\",\n  \"dob\": \"2010-05-15\",\n  \"class\": \"Grade 10\",\n  \"section\": \"A\",\n  \"roll\": \"102\",\n  \"admissionDate\": \"2024-04-01\",\n  \"fatherName\": \"John Doe\",\n  \"fatherPhone\": \"9876543211\",\n  \"motherName\": \"Mary Doe\",\n  \"motherPhone\": \"9876543212\",\n  \"guardianName\": \"John Doe\",\n  \"guardianPhone\": \"9876543211\",\n  \"relationOfGuardian\": \"Father\",\n  \"currentAddress\": \"456 Oak Ave, City\",\n  \"permanentAddress\": \"456 Oak Ave, City\",\n  \"systemAccess\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "remove student",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-csrf-token",
+            "value": "cfa58e4b-248e-469e-9d16-e1464c2093af",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "const csrfToken = pm.cookies.get(\"csrfToken\");",
+          "if (csrfToken) {",
+          "    pm.request.headers.add({ key: \"x-csrf-token\", value: csrfToken });",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
